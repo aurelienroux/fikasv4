@@ -19,6 +19,7 @@
 
 <script setup lang="ts">
 const route = useRoute();
+const requestUrl = useRequestURL();
 const { locale } = useI18n();
 
 const language = locale.value === "fr" ? undefined : locale.value;
@@ -35,7 +36,7 @@ useSeoMeta({
   title: () => `Fikas - ${story.value?.name}`,
   ogTitle: () => story.value?.name,
   ogImage: () => story.value?.content?.image?.filename,
-  ogUrl: () => useRequestURL().href,
+  ogUrl: requestUrl.href,
   ogType: "website",
 });
 </script>
